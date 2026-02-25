@@ -22,6 +22,9 @@ The model tracks four main stocks:
 ### Visualization
 ![Model Structure](./UAE_EV_Model.png)
 
+![ASEAN Model Structure](https://github.com/karungokihara/UAE-EV-Adoption-Dynamics-Model/blob/main/Image.png)
+
+
 ## 📂 Repository Contents
 * `UAE_EV_Transition.mdl`: The Vensim source file.
 * `UAE_EV_Model.png`: (Optional) Screenshot of the model diagram.
