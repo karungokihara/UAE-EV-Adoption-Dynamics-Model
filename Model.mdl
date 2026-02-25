@@ -1,0 +1,333 @@
+{UTF-8}
+Emission from ICE Vehicles=Average amount emitted by ICE vehicle per year*Number of ICE Vehicles\
+		/CO2 Emissions
+	~	
+	~		|
+
+Decrease n Adoption=Number of EVs in UAE*Timeframe of a standard vehicle*EV Purchase Price
+	~	
+	~		|
+
+Arition of ICE Vehicles=Number of ICE Vehicles*Public Environmental Awarenesss*Timeframe of a standard vehicle
+	~	
+	~		|
+
+Average amount emitted by ICE vehicle per year=0.046
+	~	 [0,1]
+	~	https://www.epa.gov/greenvehicles/greenhouse-gas-emissions-typical-passenge\
+		r-vehicle
+	|
+
+CO2 Emissions= INTEG (Emission from ICE Vehicles-Natural Recleaning of Environment,
+		300000)
+	~	Metric Ton
+	~	https://www.iea.org/countries/united-arab-emirates/emissions
+	|
+
+Cost by Investors per EV=10000
+	~	
+	~		|
+
+Decision to initiate subsidies=IF THEN ELSE (CO2 Emissions>Threshold emissions,1,0)
+	~	
+	~		|
+
+Delay in recleaning process=0.03
+	~	 [0,1]
+	~		|
+
+Delay in setup of stations=0.8
+	~	
+	~		|
+
+Electricity Demand from EVs = WITH LOOKUP (Number of EVs in UAE,
+		([(0,0)-(10,10)],(0,0.1), (70000,0.7)))
+	~	
+	~		|
+
+EV Adoption rate=Intentions to Purchase EV*Investment in EV by stakeholders/Cost by Investors per EV
+	~	
+	~		|
+
+EV Purchase Price=smooth(IF THEN ELSE (Decision to initiate subsidies=1,"Government Subsidies/Rebates"\
+		,1), 3)
+	~	
+	~		|
+
+"Government Subsidies/Rebates"=0.3+STEP(0.8,2027)
+	~	
+	~	https://www.statista.com/statistics/1332156/average-ev-financial-subsidies-\
+		at-purchase/
+	|
+
+ICE Vehicle purchase=ICE vehicle purchase rate*Number of ICE Vehicles/Public Environmental Awarenesss
+	~	
+	~		|
+
+ICE vehicle purchase rate=DELAY3(0.0001,2027)
+	~	 [0.0001,?]
+	~		|
+
+Impact of number of EVs on Investment Levels = WITH LOOKUP (Number of EVs in UAE,
+		([(0,0)-(10,10)],(0,0.3), (10000,1), (40000,1.3), (100000,1.6)))
+	~	
+	~		|
+
+Innovation Rate in EV Tech=0.8+STEP(0.3,2024)
+	~	
+	~		|
+
+Intentions to Purchase EV=Innovation Rate in EV Tech*"Maintenance Cost Difference vs. ICE Vehicles"\
+		*Time EV takes to charge
+	*Wait Time at Charging Stations
+	~	
+	~		|
+
+Investment in EV by stakeholders= INTEG (New Investment-EV Adoption rate,
+		1e+08)
+	~	million
+	~	https://www.statista.com/outlook/mmo/electric-vehicles/united-arab-emirates
+	|
+
+"Maintenance Cost Difference vs. ICE Vehicles"=1.3
+	~	
+	~		|
+
+Natural Recleaning of Environment=CO2 Emissions*Delay in recleaning process
+	~	
+	~		|
+
+New charging stations=Delay in setup of stations*Electricity Demand from EVs*Number of Charging Stations
+	~	
+	~		|
+
+New Investment=Impact of number of EVs on Investment Levels*Investment in EV by stakeholders\
+		*Normal rate of investment
+	~	
+	~		|
+
+Normal rate of investment=0.0091
+	~	
+	~		|
+
+Number of Charging Stations= INTEG (New charging stations,
+		70)
+	~	
+	~	https://www.statista.com/statistics/1499355/uae-number-ev-charging-stations\
+		-by-region/
+	|
+
+Number of EVs in UAE= INTEG (EV Adoption rate-Decrease n Adoption,
+		2206)
+	~	EV vehicle
+	~	https://www.statista.com/statistics/1421701/dubai-number-of-registered-elec\
+		tric-vehicles/
+	|
+
+Number of ICE Vehicles= INTEG (ICE Vehicle purchase-Arition of ICE Vehicles,
+		3e+06)
+	~	ICE vehicle
+	~	https://www.ceicdata.com/en/indicator/united-arab-emirates/motor-vehicle-re\
+		gistered
+	|
+
+Public Environmental Awarenesss = WITH LOOKUP (Number of EVs in UAE,
+		([(0,0)-(10,10)],(0,0.1), (100000,0.9)))
+	~	
+	~		|
+
+Threshold emissions=300000
+	~	
+	~		|
+
+Time EV takes to charge=smooth(0.2+STEP(0.1,2040), 3)
+	~	
+	~		|
+
+Timeframe of a standard vehicle=DELAY3(0.03,2030)
+	~	
+	~		|
+
+Wait Time at Charging Stations = WITH LOOKUP (Number of Charging Stations,
+		([(0,0)-(10,10)],(50,0.1), (2000,0.9)))
+	~	
+	~		|
+
+********************************************************
+	.Control
+********************************************************~
+		Simulation Control Parameters
+	|
+
+FINAL TIME  = 2050
+	~	Year
+	~	The final time for the simulation.
+	|
+
+INITIAL TIME  = 2020
+	~	Year
+	~	The initial time for the simulation.
+	|
+
+SAVEPER  = 
+        TIME STEP
+	~	Year [0,?]
+	~	The frequency with which output is stored.
+	|
+
+TIME STEP  = 1
+	~	Year [0,?]
+	~	The time step for the simulation.
+	|
+
+\\\---/// Sketch information - do not modify anything except names
+V300  Do not put anything below this section - it will be ignored
+*View 1
+$-1--1--1,0,|12||-1--1--1|-1--1--1|-1--1--1|-1--1--1|-1--1--1|96,96,68,2
+10,1,"Maintenance Cost Difference vs. ICE Vehicles",1008,74,91,48,8,3,0,8,-1,0,0,0,0-0-0,0-0-0,|16||0-0-0,0,0,0,0,0,0
+10,2,Innovation Rate in EV Tech,763,212,65,32,8,3,0,8,-1,0,0,0,0-0-0,0-0-0,|16||0-0-0,0,0,0,0,0,0
+10,3,Time EV takes to charge,920,164,79,27,8,3,0,8,-1,0,0,0,0-0-0,0-0-0,|16||0-0-0,0,0,0,0,0,0
+10,4,Number of EVs in UAE,1345,331,65,26,3,3,0,0,-1,0,0,0,0,0,0,0,0,0
+12,5,48,1596,330,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,6,8,4,100,0,0,22,0,192,0,-1--1--1,,1|(1442,330)|
+1,7,8,5,4,0,0,22,0,192,0,-1--1--1,,1|(1536,330)|
+11,8,0,1481,330,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,9,Decrease n Adoption,1481,364,46,26,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,10,CO2 Emissions,1280,684,56,26,3,3,0,0,-1,0,0,0,0,0,0,0,0,0
+12,11,48,988,684,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,12,14,11,100,0,0,22,0,192,0,-1--1--1,,1|(1051,684)|
+1,13,14,10,4,0,0,22,0,192,0,-1--1--1,,1|(1170,684)|
+11,14,0,1111,684,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,15,Emission from ICE Vehicles,1111,718,54,26,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,16,Number of ICE Vehicles,1245,522,55,26,3,3,0,0,-1,0,0,0,0,0,0,0,0,0
+12,17,48,986,522,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,18,20,17,100,0,0,22,0,192,0,-1--1--1,,1|(1041,522)|
+1,19,20,16,4,0,0,22,0,192,0,-1--1--1,,1|(1144,522)|
+11,20,0,1093,522,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,21,ICE Vehicle purchase,1093,556,46,26,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+12,22,48,1494,522,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,23,25,16,100,0,0,22,0,192,0,-1--1--1,,1|(1343,522)|
+1,24,25,22,4,0,0,22,0,192,0,-1--1--1,,1|(1441,522)|
+11,25,0,1392,522,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,26,Arition of ICE Vehicles,1392,556,50,26,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+12,27,48,1514,684,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,28,30,10,100,0,0,22,0,192,0,-1--1--1,,1|(1375,684)|
+1,29,30,27,4,0,0,22,0,192,0,-1--1--1,,1|(1465,684)|
+11,30,0,1420,684,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,31,Natural Recleaning of Environment,1420,718,71,26,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,32,Public Environmental Awarenesss,1288,434,78,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,33,4,32,1,0,0,0,0,192,0,-1--1--1,,1|(1340,402)|
+1,34,32,25,1,0,0,0,0,192,0,-1--1--1,,1|(1377,470)|
+1,35,32,20,1,0,0,0,0,192,0,-1--1--1,,1|(1157,463)|
+10,36,ICE vehicle purchase rate,975,636,53,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,37,36,21,1,0,0,0,0,192,0,-1--1--1,,1|(1045,604)|
+1,38,16,20,1,0,0,0,0,192,0,-1--1--1,,1|(1154,494)|
+1,39,16,25,1,0,0,0,0,192,0,-1--1--1,,1|(1333,494)|
+1,40,16,14,1,0,0,0,0,192,0,-1--1--1,,1|(1137,608)|
+10,41,"Government Subsidies/Rebates",1757,594,68,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,42,Decision to initiate subsidies,1557,601,64,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,43,Threshold emissions,1735,700,46,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,44,10,42,1,0,0,0,0,192,0,-1--1--1,,1|(1415,610)|
+1,45,43,42,1,0,0,0,0,192,0,-1--1--1,,1|(1661,662)|
+10,46,EV Purchase Price,1680,433,66,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,47,42,46,1,0,0,0,0,192,0,-1--1--1,,1|(1573,520)|
+1,48,41,46,1,0,0,0,0,192,0,-1--1--1,,1|(1747,515)|
+10,49,Intentions to Purchase EV,1077,268,49,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,50,3,49,1,0,0,0,0,192,0,-1--1--1,,1|(981,225)|
+1,51,2,49,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,52,1,49,1,0,0,0,0,192,0,-1--1--1,,1|(1019,180)|
+10,53,Investment in EV by stakeholders,1087,331,62,26,3,3,0,0,-1,0,0,0,0,0,0,0,0,0
+12,54,48,834,336,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,55,57,54,100,0,0,22,0,192,0,-1--1--1,,1|(875,336)|
+1,56,57,53,4,0,0,22,0,192,0,-1--1--1,,1|(972,336)|
+11,57,0,913,336,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,58,New Investment,913,370,61,26,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,59,61,53,100,0,0,22,0,192,0,-1--1--1,,1|(1178,331)|
+1,60,61,4,4,0,0,22,0,192,0,-1--1--1,,1|(1250,331)|
+11,61,0,1214,331,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,62,EV Adoption rate,1214,365,62,26,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,63,49,61,1,0,0,0,0,192,0,-1--1--1,,1|(1174,293)|
+10,64,Impact of number of EVs on Investment Levels,1219,214,75,36,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,65,4,64,1,0,0,0,0,192,0,-1--1--1,,1|(1273,293)|
+10,66,Impact of number of EVs on Investment Levels,906,457,76,36,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,67,66,58,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,68,Normal rate of investment,769,370,55,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,69,68,58,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,70,Number of Charging Stations,1564,155,66,26,3,3,0,0,-1,0,0,0,0,0,0,0,0,0
+12,71,48,1338,152,10,8,0,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,72,74,71,100,0,0,22,0,192,0,-1--1--1,,1|(1382,152)|
+1,73,74,70,4,0,0,22,0,192,0,-1--1--1,,1|(1463,152)|
+11,74,0,1423,152,6,8,34,3,0,0,1,0,0,0,0,0,0,0,0,0
+10,75,New charging stations,1423,186,53,26,40,3,0,0,-1,0,0,0,0,0,0,0,0,0
+10,76,Electricity Demand from EVs,1372,251,69,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,77,4,76,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,78,76,75,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,79,Wait Time at Charging Stations,1546,40,66,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,80,70,79,1,0,0,0,0,192,0,-1--1--1,,1|(1567,92)|
+1,81,53,62,1,0,0,0,0,192,0,-1--1--1,,1|(1124,381)|
+10,82,Cost by Investors per EV,1077,418,63,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,83,82,62,1,0,0,0,0,192,0,-1--1--1,,1|(1160,407)|
+1,84,53,58,1,0,0,0,0,192,0,-1--1--1,,1|(1010,365)|
+10,85,Delay in setup of stations,1364,45,63,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,86,85,74,1,0,0,0,0,192,0,-1--1--1,,1|(1357,133)|
+1,87,70,74,1,0,0,0,0,192,0,-1--1--1,,1|(1467,133)|
+10,88,Timeframe of a standard vehicle,1480,441,62,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,89,88,25,1,0,0,0,0,192,0,-1--1--1,,1|(1436,503)|
+1,90,88,9,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+10,91,Wait Time at Charging Stations,1177,106,70,26,8,2,0,3,-1,0,0,0,128-128-128,0-0-0,|||128-128-128,0,0,0,0,0,0
+1,92,91,49,1,0,0,0,0,192,0,-1--1--1,,1|(1101,186)|
+1,93,4,9,1,0,0,0,0,192,0,-1--1--1,,1|(1434,318)|
+10,94,Average amount emitted by ICE vehicle per year,961,770,72,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,95,94,15,1,0,0,0,0,192,0,-1--1--1,,1|(1048,756)|
+10,96,Delay in recleaning process,1576,783,71,26,8,3,0,0,-1,0,0,0,0,0,0,0,0,0
+1,97,96,31,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,98,10,30,1,0,0,0,0,192,0,-1--1--1,,1|(1375,654)|
+1,99,46,9,0,0,0,0,0,192,0,-1--1--1,,1|(0,0)|
+1,100,10,14,1,0,0,0,0,192,0,-1--1--1,,1|(1180,632)|
+12,101,0,341,388,298,282,8,15,0,8,1,0,0,0,0-0-0,0-0-0,|14||0-0-0,0,0,0,0,0,0
+EV_and_ICE_Vehicles_over_Time
+///---\\\
+:GRAPH EV_and_ICE_Vehicles_over_Time
+:TITLE EV and ICE Vehicle over Time
+:FONT Vensim Sans|14||0-0-0
+:SCALE
+:VAR Number of ICE Vehicles
+:DATASET 
+:LINE-WIDTH 1
+:SCALE
+:VAR Number of EVs in UAE
+:DATASET 
+:LINE-WIDTH 1
+:L<%^E!@
+1:increasing investment.vdfx
+4:Time
+5:CO2 Emissions
+9:increasing investment
+19:68,0
+24:2020
+25:2050
+26:2050
+23:0
+15:0,0,0,0,0,0
+27:0,
+34:0,
+42:0
+72:0
+73:0
+95:0
+96:0
+97:0
+77:0
+78:0
+102:1
+93:0
+94:0
+92:0
+91:0
+90:0
+87:0
+75:
+43:
+103:8,8,8,3,8
+105:0,0,0,0,0,0,0,0,0,0
+104:Vensim Sans|12||0-0-0|0-0-0|-1--1--1|0-0-255|192-192-192|-1--1--1
